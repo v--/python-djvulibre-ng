@@ -8,8 +8,14 @@ from typing import Self
 from djvulibre.ffi.ctypes_helpers import CtypesOpaquePointer
 
 
-class miniexp_t(CtypesOpaquePointer):
-    """An opaque pointer to a miniexp."""
+class miniexp_p(CtypesOpaquePointer):
+    """An opaque pointer to a miniexp.
+
+    The C API calls this pointer a `minivar_t`, however this usage is inconsistent with structures and classes
+    who are also exposed with a `_t` suffix.
+
+    So we use the ctypes-compliant name `miniexp_p`.
+    """
 
 
 class MiniExpInternalKind(IntEnum):
@@ -20,5 +26,5 @@ class MiniExpInternalKind(IntEnum):
     NUMBER = 3
 
     @classmethod
-    def from_miniexp(cls, p: miniexp_t) -> Self:
+    def from_miniexp(cls, p: miniexp_p) -> Self:
         return cls(p.address & 3)

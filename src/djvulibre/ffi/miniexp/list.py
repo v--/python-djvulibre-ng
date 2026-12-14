@@ -11,24 +11,24 @@ from djvulibre.ffi.ctypes_helpers import CType
 from djvulibre.ffi.libdjvulibre import libdjvulibre
 from djvulibre.ffi.miniexp.miniexp import MiniExpInternalKind
 
-from .miniexp import miniexp_t
+from .miniexp import miniexp_p
 
 
-miniexp_nil = miniexp_t()
+miniexp_nil = miniexp_p()
 """An empty miniexp list.
 
 This is a Python implementation of the corresponding header-defined value.
 """
 
 
-miniexp_dummy = miniexp_t.from_address(2)
+miniexp_dummy = miniexp_p.from_address(2)
 """An invalid miniexp used to represent various exceptional conditions.
 
 This is a Python implementation of the corresponding header-defined value.
 """
 
 
-def miniexp_listp(p: miniexp_t) -> bool:
+def miniexp_listp(p: miniexp_p) -> bool:
     """Test if a miniexp is either a pair or an empty list.
 
     This is a Python implementation of the corresponding header-defined function.
@@ -42,7 +42,7 @@ def miniexp_listp(p: miniexp_t) -> bool:
     return MiniExpInternalKind.from_miniexp(p) == MiniExpInternalKind.LIST
 
 
-def miniexp_consp(p: miniexp_t) -> bool:
+def miniexp_consp(p: miniexp_p) -> bool:
     """Test if a miniexp is a pair.
 
     This is a Python implementation of the corresponding header-defined function.
@@ -57,7 +57,7 @@ def miniexp_consp(p: miniexp_t) -> bool:
 
 
 @libdjvulibre.wrap_function
-def miniexp_length(p: miniexp_t) -> Annotated[int, CType(ctypes.c_int)]:
+def miniexp_length(p: miniexp_p) -> Annotated[int, CType(ctypes.c_int)]:
     """Get the length of a list miniexp.
 
     Args:
@@ -68,7 +68,7 @@ def miniexp_length(p: miniexp_t) -> Annotated[int, CType(ctypes.c_int)]:
     """
 
 
-def miniexp_car(p: miniexp_t) -> miniexp_t:
+def miniexp_car(p: miniexp_p) -> miniexp_p:
     """Get the first component of a pair.
 
     This is a Python implementation of the corresponding header-defined function.
@@ -80,12 +80,12 @@ def miniexp_car(p: miniexp_t) -> miniexp_t:
         The first component of `p` if it is a pair and the empty list otherwise.
     """
     if miniexp_consp(p):
-        return miniexp_t.from_address(p.address)
+        return miniexp_p.from_address(p.address)
 
     return miniexp_nil
 
 
-def miniexp_cdr(p: miniexp_t) -> miniexp_t:
+def miniexp_cdr(p: miniexp_p) -> miniexp_p:
     """Get the second component of a pair.
 
     This is a Python implementation of the corresponding header-defined function.
@@ -97,13 +97,13 @@ def miniexp_cdr(p: miniexp_t) -> miniexp_t:
         The first component of `p` if it is a pair and the empty list otherwise.
     """
     if miniexp_consp(p):
-        return miniexp_t.from_address(p.address + ctypes.alignment(ctypes.c_void_p))
+        return miniexp_p.from_address(p.address + ctypes.alignment(ctypes.c_void_p))
 
     return miniexp_nil
 
 
 @libdjvulibre.wrap_function
-def miniexp_caar(p: miniexp_t) -> miniexp_t:
+def miniexp_caar(p: miniexp_p) -> miniexp_p:
     """Get the first component of the first component of a pair.
 
     Args:
@@ -115,7 +115,7 @@ def miniexp_caar(p: miniexp_t) -> miniexp_t:
 
 
 @libdjvulibre.wrap_function
-def miniexp_cdar(p: miniexp_t) -> miniexp_t:
+def miniexp_cdar(p: miniexp_p) -> miniexp_p:
     """Get the second component of the first component of a pair.
 
     Args:
@@ -127,7 +127,7 @@ def miniexp_cdar(p: miniexp_t) -> miniexp_t:
 
 
 @libdjvulibre.wrap_function
-def miniexp_cadr(p: miniexp_t) -> miniexp_t:
+def miniexp_cadr(p: miniexp_p) -> miniexp_p:
     """Get the first component of the second component of a pair.
 
     Args:
@@ -139,7 +139,7 @@ def miniexp_cadr(p: miniexp_t) -> miniexp_t:
 
 
 @libdjvulibre.wrap_function
-def miniexp_cddr(p: miniexp_t) -> miniexp_t:
+def miniexp_cddr(p: miniexp_p) -> miniexp_p:
     """Get the second component of the second component of a pair.
 
     Args:
@@ -151,7 +151,7 @@ def miniexp_cddr(p: miniexp_t) -> miniexp_t:
 
 
 @libdjvulibre.wrap_function
-def miniexp_caddr(p: miniexp_t) -> miniexp_t:
+def miniexp_caddr(p: miniexp_p) -> miniexp_p:
     """Get the first component of the second component of the second component of a pair.
 
     Args:
@@ -163,7 +163,7 @@ def miniexp_caddr(p: miniexp_t) -> miniexp_t:
 
 
 @libdjvulibre.wrap_function
-def miniexp_cdddr(p: miniexp_t) -> miniexp_t:
+def miniexp_cdddr(p: miniexp_p) -> miniexp_p:
     """Get the second component of second component of the second component of a pair.
 
     Args:
@@ -175,7 +175,7 @@ def miniexp_cdddr(p: miniexp_t) -> miniexp_t:
 
 
 @libdjvulibre.wrap_function
-def miniexp_nth(n: Annotated[int, CType(ctypes.c_int)], l: miniexp_t) -> miniexp_t:
+def miniexp_nth(n: Annotated[int, CType(ctypes.c_int)], l: miniexp_p) -> miniexp_p:
     """Get the n-th element of a list.
 
     Args:
@@ -189,9 +189,9 @@ def miniexp_nth(n: Annotated[int, CType(ctypes.c_int)], l: miniexp_t) -> miniexp
 
 @libdjvulibre.wrap_function
 def miniexp_cons(
-    car: Annotated[miniexp_t | None, CType(miniexp_t)],
-    cdr: Annotated[miniexp_t | None, CType(miniexp_t)],
-) -> miniexp_t:
+    car: Annotated[miniexp_p | None, CType(miniexp_p)],
+    cdr: Annotated[miniexp_p | None, CType(miniexp_p)],
+) -> miniexp_p:
     """Construct a pair miniexp.
 
     Args:
@@ -204,7 +204,7 @@ def miniexp_cons(
 
 
 @libdjvulibre.wrap_function
-def miniexp_rplaca(pair: miniexp_t, newcar: miniexp_t) -> miniexp_t:
+def miniexp_rplaca(pair: miniexp_p, newcar: miniexp_p) -> miniexp_p:
     """Replace the first component of a pair in-place.
 
     Args:
@@ -217,7 +217,7 @@ def miniexp_rplaca(pair: miniexp_t, newcar: miniexp_t) -> miniexp_t:
 
 
 @libdjvulibre.wrap_function
-def miniexp_rplacd(pair: miniexp_t, newcdr: miniexp_t) -> miniexp_t:
+def miniexp_rplacd(pair: miniexp_p, newcdr: miniexp_p) -> miniexp_p:
     """Replace the second component of a pair in-place.
 
     Args:
@@ -230,7 +230,7 @@ def miniexp_rplacd(pair: miniexp_t, newcdr: miniexp_t) -> miniexp_t:
 
 
 @libdjvulibre.wrap_function
-def miniexp_reverse(p: miniexp_t) -> miniexp_t:
+def miniexp_reverse(p: miniexp_p) -> miniexp_p:
     """Destructively reverse a list.
 
     Args:

@@ -17,8 +17,10 @@ There are several "primitive" kinds of miniexps:
 
 Objects encompass arbitrary subtypes - for example, strings and "floatnum" miniexps are objects.
 
+We expose `miniexp_p` as an opaque pointer to a miniexp.
+
 ## minivar
 
 A "minivar" is a a garbage-collected miniexp wrapper.
 
-Our entry point is `minivar_p` - an opaque pointer to a minivar. The C API exposes `minivar_t` as a struct, however it is only used through its pointers, and the implementation suggests that it should be treated as an opaque pointer.
+We expose `minivar_p` as an opaque pointer to a minivar.

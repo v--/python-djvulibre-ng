@@ -6,10 +6,10 @@ This is one of the four primary kinds of S-expressions. Floating point ("floatnu
 
 import sys
 
-from .miniexp import MiniExpInternalKind, miniexp_t
+from .miniexp import MiniExpInternalKind, miniexp_p
 
 
-def miniexp_numberp(p: miniexp_t) -> bool:
+def miniexp_numberp(p: miniexp_p) -> bool:
     """Test if a miniexp is a number expression.
 
     This is a Python implementation of the corresponding header-defined function.
@@ -23,7 +23,7 @@ def miniexp_numberp(p: miniexp_t) -> bool:
     return MiniExpInternalKind.from_miniexp(p) == MiniExpInternalKind.NUMBER
 
 
-def miniexp_to_int(p: miniexp_t) -> int:
+def miniexp_to_int(p: miniexp_p) -> int:
     """Extract the integer value of a number miniexp.
 
     This is a Python implementation of the corresponding header-defined function.
@@ -37,7 +37,7 @@ def miniexp_to_int(p: miniexp_t) -> int:
     return p.address >> 2
 
 
-def miniexp_number(x: int) -> miniexp_t:
+def miniexp_number(x: int) -> miniexp_p:
     """Construct a number miniexp from an integer.
 
     This is a Python implementation of the corresponding header-defined function.
@@ -51,4 +51,4 @@ def miniexp_number(x: int) -> miniexp_t:
     if x > sys.maxsize:
         raise OverflowError(f'The integer {x} is too large')
 
-    return miniexp_t(x << 2 | 3)
+    return miniexp_p(x << 2 | 3)

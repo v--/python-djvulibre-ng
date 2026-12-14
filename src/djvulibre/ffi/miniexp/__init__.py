@@ -21,7 +21,7 @@ from .list import (
     miniexp_rplaca,
     miniexp_rplacd,
 )
-from .miniexp import miniexp_t
+from .miniexp import miniexp_p
 from .minivar import (
     minilisp_acquire_gc_lock,
     minilisp_debug,

@@ -9,13 +9,13 @@ from typing import Annotated
 from djvulibre.ffi.ctypes_helpers import CType, CtypesOpaquePointer
 from djvulibre.ffi.libdjvulibre import libdjvulibre
 
-from .miniexp import miniexp_t
+from .miniexp import miniexp_p
 
 
 class minivar_p(CtypesOpaquePointer):
     """An opaque pointer to a minivar.
 
-    The C API exposes minivar_p as a struct, however it is only used through its pointers,
+    The C API exposes `minivar_p` as a struct, however it is only used through its pointers,
     and the implementation suggests that it should be treated as an opaque pointer.
     """
 
@@ -31,7 +31,7 @@ def minilisp_info() -> None:
 
 
 @libdjvulibre.wrap_function
-def minilisp_acquire_gc_lock(x: miniexp_t) -> miniexp_t:
+def minilisp_acquire_gc_lock(x: miniexp_p) -> miniexp_p:
     """Acquire a lock for the garbage collector.
 
     Calls to this function can be nested.
@@ -45,7 +45,7 @@ def minilisp_acquire_gc_lock(x: miniexp_t) -> miniexp_t:
 
 
 @libdjvulibre.wrap_function
-def minilisp_release_gc_lock(x: miniexp_t) -> miniexp_t:
+def minilisp_release_gc_lock(x: miniexp_p) -> miniexp_p:
     """Release a garbage collector lock.
 
     Calls to this function can be nested.
@@ -77,7 +77,7 @@ def minivar_free(v: minivar_p) -> None:
 
 
 @libdjvulibre.wrap_function
-def minivar_pointer(v: minivar_p) -> miniexp_t:
+def minivar_pointer(v: minivar_p) -> miniexp_p:
     """Get a pointer to the underlying miniexp of a minivar.
 
     Args:

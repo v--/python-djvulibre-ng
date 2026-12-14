@@ -7,10 +7,10 @@ This is one of the four primary kinds of S-expressions.
 from djvulibre.ffi.libdjvulibre import libdjvulibre
 from djvulibre.ffi.miniexp.miniexp import MiniExpInternalKind
 
-from .miniexp import miniexp_t
+from .miniexp import miniexp_p
 
 
-def miniexp_objectp(p: miniexp_t) -> bool:
+def miniexp_objectp(p: miniexp_p) -> bool:
     """Test if a miniexp is an object.
 
     This is a Python implementation of the corresponding header-defined function.
@@ -25,7 +25,7 @@ def miniexp_objectp(p: miniexp_t) -> bool:
 
 
 @libdjvulibre.wrap_function
-def miniexp_classof(p: miniexp_t) -> miniexp_t:
+def miniexp_classof(p: miniexp_p) -> miniexp_p:
     """Get the symbolic class of a miniexp.
 
     Args:
@@ -37,7 +37,7 @@ def miniexp_classof(p: miniexp_t) -> miniexp_t:
 
 
 @libdjvulibre.wrap_function
-def miniexp_isa(p: miniexp_t, c: miniexp_t) -> miniexp_t:
+def miniexp_isa(p: miniexp_p, c: miniexp_p) -> miniexp_p:
     """Determine whether an object miniexp is an instance of (a subclass of) a class.
 
     Args:
