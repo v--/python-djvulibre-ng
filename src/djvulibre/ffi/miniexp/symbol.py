@@ -11,10 +11,10 @@ from djvulibre.ffi.ctypes_helpers import CType
 from djvulibre.ffi.libdjvulibre import libdjvulibre
 from djvulibre.ffi.miniexp.miniexp import MiniExpInternalKind
 
-from .miniexp import miniexp_t
+from .miniexp import miniexp_p
 
 
-def miniexp_symbolp(p: miniexp_t) -> bool:
+def miniexp_symbolp(p: miniexp_p) -> bool:
     """Test if a miniexp is a symbol expression.
 
     This is a Python implementation of the corresponding header-defined function.
@@ -29,7 +29,7 @@ def miniexp_symbolp(p: miniexp_t) -> bool:
 
 
 @libdjvulibre.wrap_function
-def miniexp_to_name(p: miniexp_t) -> Annotated[bytes | None, CType(ctypes.c_char_p)]:
+def miniexp_to_name(p: miniexp_p) -> Annotated[bytes | None, CType(ctypes.c_char_p)]:
     """Extract the value of a symbol miniexp.
 
     Args:
@@ -41,7 +41,7 @@ def miniexp_to_name(p: miniexp_t) -> Annotated[bytes | None, CType(ctypes.c_char
 
 
 @libdjvulibre.wrap_function
-def miniexp_symbol(name: Annotated[bytes, CType(ctypes.c_char_p)]) -> miniexp_t:
+def miniexp_symbol(name: Annotated[bytes, CType(ctypes.c_char_p)]) -> miniexp_p:
     """Get the unique symbol miniexp with a given name.
 
     Args:

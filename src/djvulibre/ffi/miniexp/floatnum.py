@@ -10,11 +10,11 @@ from typing import Annotated
 from djvulibre.ffi.ctypes_helpers import CType
 from djvulibre.ffi.libdjvulibre import libdjvulibre
 
-from .miniexp import miniexp_t
+from .miniexp import miniexp_p
 
 
 @libdjvulibre.wrap_function
-def miniexp_floatnump(p: miniexp_t) -> bool:
+def miniexp_floatnump(p: miniexp_p) -> bool:
     """Test if a miniexp is a floatnum expression.
 
     Args:
@@ -26,7 +26,7 @@ def miniexp_floatnump(p: miniexp_t) -> bool:
 
 
 @libdjvulibre.wrap_function
-def miniexp_floatnum(x: Annotated[float, CType(ctypes.c_double)]) -> miniexp_t:
+def miniexp_floatnum(x: Annotated[float, CType(ctypes.c_double)]) -> miniexp_p:
     """Construct a floatnum miniexp.
 
     Args:
@@ -38,7 +38,7 @@ def miniexp_floatnum(x: Annotated[float, CType(ctypes.c_double)]) -> miniexp_t:
 
 
 @libdjvulibre.wrap_function
-def miniexp_doublep(p: miniexp_t) -> bool:
+def miniexp_doublep(p: miniexp_p) -> bool:
     """Test if a miniexp encodes a a double-precision floating-point number.
 
     Args:
@@ -50,7 +50,7 @@ def miniexp_doublep(p: miniexp_t) -> bool:
 
 
 @libdjvulibre.wrap_function
-def miniexp_to_double(p: miniexp_t) -> Annotated[float, CType(ctypes.c_double)]:
+def miniexp_to_double(p: miniexp_p) -> Annotated[float, CType(ctypes.c_double)]:
     """Get the value of a floatnum or number miniexp.
 
     Args:
