@@ -1,7 +1,4 @@
-"""Bindings for the custom S-expressions ("miniexp") from DjVuLibre.
-
-A recreation of the miniexp.h API of libdjvulibre using a ctypes FFI.
-"""
+"""Bindings for the custom S-expressions ("miniexp") from DjVuLibre."""
 
 from .floatnum import miniexp_doublep, miniexp_floatnum, miniexp_floatnump, miniexp_to_double
 from .list import (
@@ -24,7 +21,19 @@ from .list import (
     miniexp_rplaca,
     miniexp_rplacd,
 )
-from .miniexp_t import miniexp_t
+from .miniexp import miniexp_t
+from .minivar import (
+    minilisp_acquire_gc_lock,
+    minilisp_debug,
+    minilisp_finish,
+    minilisp_gc,
+    minilisp_info,
+    minilisp_release_gc_lock,
+    minivar_alloc,
+    minivar_free,
+    minivar_p,
+    minivar_pointer,
+)
 from .number import miniexp_number, miniexp_numberp, miniexp_to_int
 from .object import (
     miniexp_classof,

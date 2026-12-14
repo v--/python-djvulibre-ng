@@ -6,7 +6,7 @@ This is one of the four primary kinds of S-expressions. Floating point ("floatnu
 
 import sys
 
-from .miniexp_t import MiniExpInternalKind, miniexp_t
+from .miniexp import MiniExpInternalKind, miniexp_t
 
 
 def miniexp_numberp(p: miniexp_t) -> bool:

@@ -67,9 +67,7 @@ class LibDjVuLibre:
         self.estimated_api_version = 24
 
     def wrap_function(self, fun: Callable[P, R]) -> Callable[P, R]:
-        """Convenience wrapper for [`wrap_dll_function_extended`](...wrap_dll_function_extended).
-
-        [`ViatException`](..ViatException).
+        """Convenience wrapper for [`wrap_dll_function_extended`][].
 
         Args:
             fun: A function with no body whose type hints are used to call the wrapped FFI function.

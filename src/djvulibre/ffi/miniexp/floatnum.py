@@ -10,7 +10,7 @@ from typing import Annotated
 from djvulibre.ffi.ctypes_helpers import CType
 from djvulibre.ffi.libdjvulibre import libdjvulibre
 
-from .miniexp_t import miniexp_t
+from .miniexp import miniexp_t
 
 
 @libdjvulibre.wrap_function

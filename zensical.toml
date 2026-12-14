@@ -8,7 +8,9 @@ repo_url = "https://github.com/v--/python-djvulibre-ng"
 repo_name = "v--/python-djvulibre-ng"
 watch = ["README.md"]
 nav = [
-  { "Index" = "index.md" }
+  { "Index" = "index.md" },
+  { "miniexp overview" = "miniexp_overview.md" },
+  { "ddjvuapi overview" = "ddjvuapi_overview.md" },
 ]
 
 # mkdocstrings
