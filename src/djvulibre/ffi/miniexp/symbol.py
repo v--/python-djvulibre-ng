@@ -9,9 +9,9 @@ from typing import Annotated
 
 from djvulibre.ffi.ctypes_helpers import CType
 from djvulibre.ffi.libdjvulibre import libdjvulibre
-from djvulibre.ffi.miniexp.miniexp_t import MiniExpInternalKind
+from djvulibre.ffi.miniexp.miniexp import MiniExpInternalKind
 
-from .miniexp_t import miniexp_t
+from .miniexp import miniexp_t
 
 
 def miniexp_symbolp(p: miniexp_t) -> bool:

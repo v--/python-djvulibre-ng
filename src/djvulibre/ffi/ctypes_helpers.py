@@ -2,6 +2,7 @@
 
 import ctypes
 import functools
+import types
 import typing
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -24,11 +25,14 @@ class CType:
     """The type to use for ctypes's argument system."""
 
 
-def _map_type_hint(hint: type) -> type:
+def _map_type_hint(hint: type) -> type | None:
     if (metadata := getattr(hint, '__metadata__', None)):
         for item in metadata:
             if isinstance(item, CType):
                 return item.override
+
+    if hint is types.NoneType:
+        return None
 
     return hint
 
@@ -48,9 +52,38 @@ def wrap_dll_function_extended(dll: ctypes.CDLL) -> Callable[[Callable[P, R]], C
     def decorator(fun: Callable[P, R]) -> Callable[P, R]:
         hints = typing.get_type_hints(fun, include_extras=True)
         impl = getattr(dll, fun.__name__)
+        functools.update_wrapper(impl, fun)
         impl.restype = _map_type_hint(hints.pop('return'))
         impl.argtypes = [_map_type_hint(hint) for hint in hints.values()]
-        functools.update_wrapper(impl, fun)
         return impl
 
     return decorator
+
+
+class CtypesOpaquePointer(ctypes.c_void_p):
+    """An base class for opaque pointers.
+
+    Unlike for c_void_p, identity and equality is based on the pointer's address.
+    """
+
+    @property
+    def address(self) -> int:
+        """The pointer address."""
+        return self.value or 0
+
+    @property
+    def is_null(self) -> bool:
+        """Whether this is a zero pointer."""
+        return self.value is None
+
+    def __hash__(self) -> int:
+        return self.address
+
+    def __eq__(self, other: object) -> bool:
+        if isinstance(other, ctypes.c_void_p):
+            return self.address == (other.value or 0)
+
+        if isinstance(other, int):
+            return self.address == other
+
+        return False
