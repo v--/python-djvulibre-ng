@@ -15,13 +15,13 @@ build-backend = "hatchling.build"
 
 [dependency-groups]
 lint = [
-  "ruff (>=0.16)",
-  "ruff-config-ivasilev @ git+https://github.com/v--/ruff-config-ivasilev.git@v0.16.post1",
+  "ruff (>=0.17.7)",
+  "ruff-config-ivasilev @ git+https://github.com/v--/ruff-config-ivasilev.git@v0.17.post1",
 ]
 
 typing = [
   { include-group = "test" },
-  "mypy (>=2)",
+  "mypy (>=2.4)",
 ]
 
 test = [
@@ -36,7 +36,7 @@ docs = [
 
 dev = [
   "poethepoet (>=0.45)",
-  "tox (>=4.50)",
+  "tox (>=4.68)",
 
   { include-group = "lint" },
   { include-group = "typing" },

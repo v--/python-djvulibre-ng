@@ -1,5 +1,5 @@
 """The core miniexp data type."""
-# ruff: file-ignore[invalid-class-name]
+# ruff: file-ignore[non-camel-case-class-name]
 # mypy: disable-error-code=empty-body
 
 import ctypes

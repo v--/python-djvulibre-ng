@@ -79,7 +79,7 @@ def fetch_bin() -> None:
     try:
         spec = next(spec for spec in DJVULIBRE_VERSION_SPECS if spec.djvulibre_version == args.version and spec.os == args.os and spec.arch == args.arch)
     except StopIteration:
-        # ruff: ignore[error-instead-of-exception]
+        # ruff: ignore[logging-error-instead-of-exception]
         logger.error(f'No prebuilt binary available for DjVuLibre {args.version} on {args.os} on {args.arch}')
         raise SystemExit(1) from None
 

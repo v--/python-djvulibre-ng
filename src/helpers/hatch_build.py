@@ -14,7 +14,7 @@ class DjVuLibreBuildError(Exception):
 
 
 class CustomBuildHook(BuildHookInterface):
-    # ruff: ignore[no-self-use, unused-method-argument]
+    # ruff: ignore[unused-self, unused-method-parameter]
     def initialize(self, version: str, build_data: dict[str, Any]) -> None:
         if (
             (platform_tag := os.environ.get('DJVULIBRE_WHEEL_TAG')) or

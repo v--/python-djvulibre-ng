@@ -88,7 +88,7 @@ def miniexp_string(p: Annotated[bytes, CType(ctypes.c_char_p)]) -> miniexp_t:
 
 
 @libdjvulibre.wrap_function
-# ruff: ignore[builtin-argument-shadowing]
+# ruff: ignore[builtin-parameter-shadowing]
 def miniexp_lstring(len: Annotated[int, CType(ctypes.c_size_t)], p: Annotated[bytes, CType(ctypes.c_char_p)]) -> miniexp_t:
     """Construct a miniexp by copying the first n bytes of a string.
 
@@ -104,7 +104,7 @@ def miniexp_lstring(len: Annotated[int, CType(ctypes.c_size_t)], p: Annotated[by
 
 
 @libdjvulibre.wrap_function
-# ruff: ignore[builtin-argument-shadowing]
+# ruff: ignore[builtin-parameter-shadowing]
 def miniexp_substring(p: Annotated[bytes, CType(ctypes.c_char_p)], len: Annotated[int, CType(ctypes.c_size_t)]) -> miniexp_t:
     """Construct a miniexp by copying at most n bytes of a string.
 
