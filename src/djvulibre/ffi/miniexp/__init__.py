@@ -1,6 +1,20 @@
 """Bindings for the custom S-expressions ("miniexp") from DjVuLibre."""
 
 from .floatnum import miniexp_doublep, miniexp_floatnum, miniexp_floatnump, miniexp_to_double
+from .io import (
+    FILE_p,
+    MiniExpIOFlag,
+    miniexp_io,
+    miniexp_io_init,
+    miniexp_io_p,
+    miniexp_io_s,
+    miniexp_io_set_input,
+    miniexp_io_set_output,
+    miniexp_pname,
+    miniexp_prin_r,
+    miniexp_print_r,
+    miniexp_read_r,
+)
 from .list import (
     miniexp_caar,
     miniexp_caddr,
@@ -53,6 +67,8 @@ from .symbol import miniexp_symbol, miniexp_symbolp, miniexp_to_name
 
 
 __all__ = [
+    'FILE_p',
+    'MiniExpIOFlag',
     'miniexp_caar',
     'miniexp_caddr',
     'miniexp_cadr',
@@ -69,6 +85,12 @@ __all__ = [
     'miniexp_dummy',
     'miniexp_floatnum',
     'miniexp_floatnump',
+    'miniexp_io',
+    'miniexp_io_init',
+    'miniexp_io_p',
+    'miniexp_io_s',
+    'miniexp_io_set_input',
+    'miniexp_io_set_output',
     'miniexp_isa',
     'miniexp_length',
     'miniexp_listp',
@@ -79,6 +101,10 @@ __all__ = [
     'miniexp_numberp',
     'miniexp_objectp',
     'miniexp_p',
+    'miniexp_pname',
+    'miniexp_prin_r',
+    'miniexp_print_r',
+    'miniexp_read_r',
     'miniexp_reverse',
     'miniexp_rplaca',
     'miniexp_rplacd',
