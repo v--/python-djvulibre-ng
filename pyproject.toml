@@ -35,8 +35,8 @@ docs-lint = [
 docs = [
   { include-group = "docs-lint" },
   "markdown-exec (>=1.12)",
-  "mkdocstrings-python (>=2)",
-  "zensical (>=0.1.0)",
+  "mkdocstrings-python (>=2.0.12)",
+  "zensical (>=0.1.8)",
 ]
 
 dev = [
