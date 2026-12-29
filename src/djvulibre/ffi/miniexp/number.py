@@ -2,7 +2,6 @@
 
 This is one of the four primary kinds of S-expressions. Floating point ("floatnum") expressions are instead considered objects.
 """
-# mypy: disable-error-code=empty-body
 
 import sys
 

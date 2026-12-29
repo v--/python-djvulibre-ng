@@ -1,5 +1,4 @@
 """A module for locating and loading libdjvulibre."""
-# mypy: disable-error-code=empty-body
 
 import importlib
 import logging

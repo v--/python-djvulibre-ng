@@ -2,7 +2,6 @@
 
 These are object S-expressions with a "floatnum" class name.
 """
-# mypy: disable-error-code=empty-body
 
 import ctypes
 from typing import Annotated

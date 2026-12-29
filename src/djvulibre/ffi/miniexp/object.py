@@ -2,7 +2,6 @@
 
 This is one of the four primary kinds of S-expressions.
 """
-# mypy: disable-error-code=empty-body
 
 from djvulibre.ffi.libdjvulibre import libdjvulibre
 from djvulibre.ffi.miniexp.miniexp import MiniExpInternalKind

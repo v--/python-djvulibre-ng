@@ -94,6 +94,14 @@ ignore = [
   "D1", # undocumented-*
 ]
 
+[tool.ruff.lint.per-file-ignores]
+"src/djvulibre/ffi/**.py" = [
+  "non-camel-case-class-name",
+]
+"test_*.py" = [
+  "unused-self",
+]
+
 # mypy
 [tool.mypy]
 packages = ["djvulibre", "helpers"]
@@ -104,3 +112,9 @@ module = [
   "hatchling.*",
 ]
 ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = [
+  "djvulibre.ffi.*",
+]
+disable_error_code = ['empty-body']

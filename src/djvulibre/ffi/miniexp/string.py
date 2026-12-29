@@ -2,7 +2,6 @@
 
 These are object S-expressions with a "string" class name.
 """
-# mypy: disable-error-code=empty-body
 
 import ctypes
 import sys

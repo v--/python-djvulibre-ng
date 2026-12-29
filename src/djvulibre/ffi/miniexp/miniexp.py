@@ -1,6 +1,4 @@
 """The core miniexp data type."""
-# ruff: file-ignore[non-camel-case-class-name]
-# mypy: disable-error-code=empty-body
 
 from enum import IntEnum
 from typing import Self

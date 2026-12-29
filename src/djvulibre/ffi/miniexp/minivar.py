@@ -1,6 +1,4 @@
 """A garbage-collected wrapper for miniexps."""
-# ruff: file-ignore[non-camel-case-class-name]
-# mypy: disable-error-code=empty-body
 
 
 import ctypes
