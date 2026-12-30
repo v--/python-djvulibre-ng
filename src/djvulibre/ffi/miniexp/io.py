@@ -1,17 +1,16 @@
 """Input and output of miniexps."""
-
 import ctypes
 from enum import IntEnum
-from typing import TYPE_CHECKING, Annotated
+from typing import Annotated
 
-from djvulibre.ffi.ctypes_helpers import CType, CtypesOpaquePointer
+from djvulibre.ffi.ctypes_helpers import CType, CTypesOpaquePointer, CTypesStructPointer
 from djvulibre.ffi.libdjvulibre import libdjvulibre
 
 from .miniexp import miniexp_p
 from .minivar import minivar_p
 
 
-class FILE_p(CtypesOpaquePointer):
+class FILE_p(CTypesOpaquePointer):
     """An opaque pointer to libc open files."""
 
 
@@ -79,11 +78,9 @@ class miniexp_io_s(ctypes.Structure):
     """No current application."""
 
 
-if not TYPE_CHECKING:
-    miniexp_io_p = ctypes.POINTER(miniexp_io_s)
+class miniexp_io_p(CTypesStructPointer[miniexp_io_s]):
     """A pointer to a [`miniexp_io_s`][] object."""
-else:
-    miniexp_io_p = ctypes._Pointer[miniexp_io_s]
+    _type_ = miniexp_io_s
 
 
 miniexp_io_s._fields_ = [

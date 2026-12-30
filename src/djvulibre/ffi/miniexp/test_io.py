@@ -75,7 +75,7 @@ def test_change_miniexp_io_input(tmp_path: pathlib.Path) -> None:
     f = libc.fopen(file_path.as_posix().encode('utf-8'), b'r')
 
     io_s = miniexp.miniexp_io_s()
-    io_p = ctypes.pointer(io_s)
+    io_p = miniexp.miniexp_io_p(io_s)
     miniexp.miniexp_io_init(io_p)
     miniexp.miniexp_io_set_input(io_p, f)
 
@@ -96,7 +96,7 @@ def test_change_miniexp_io_output(tmp_path: pathlib.Path) -> None:
     f = libc.fopen(file_path.as_posix().encode('utf-8'), b'w')
 
     io_s = miniexp.miniexp_io_s()
-    io_p = ctypes.pointer(io_s)
+    io_p = miniexp.miniexp_io_p(io_s)
     miniexp.miniexp_io_init(io_p)
     miniexp.miniexp_io_set_output(io_p, f)
 

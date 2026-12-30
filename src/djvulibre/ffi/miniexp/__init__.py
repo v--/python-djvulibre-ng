@@ -11,8 +11,11 @@ from .io import (
     miniexp_io_set_input,
     miniexp_io_set_output,
     miniexp_pname,
+    miniexp_prin,
     miniexp_prin_r,
+    miniexp_print,
     miniexp_print_r,
+    miniexp_read,
     miniexp_read_r,
 )
 from .list import (
@@ -102,8 +105,11 @@ __all__ = [
     'miniexp_objectp',
     'miniexp_p',
     'miniexp_pname',
+    'miniexp_prin',
     'miniexp_prin_r',
+    'miniexp_print',
     'miniexp_print_r',
+    'miniexp_read',
     'miniexp_read_r',
     'miniexp_reverse',
     'miniexp_rplaca',

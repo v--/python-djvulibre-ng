@@ -6,6 +6,7 @@ import types
 import typing
 from collections.abc import Callable
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
 
 @dataclass
@@ -55,7 +56,7 @@ def wrap_dll_function_extended[**P, R](dll: ctypes.CDLL) -> Callable[[Callable[P
     return decorator
 
 
-class CtypesOpaquePointer(ctypes.c_void_p):
+class CTypesOpaquePointer(ctypes.c_void_p):
     """An base class for opaque pointers.
 
     Unlike for c_void_p, identity and equality is based on the pointer's address.
@@ -78,7 +79,22 @@ class CtypesOpaquePointer(ctypes.c_void_p):
         if isinstance(other, ctypes.c_void_p):
             return self.address == (other.value or 0)
 
-        if isinstance(other, int):
-            return self.address == other
-
         return False
+
+
+if TYPE_CHECKING:
+    class CTypesStructPointer[T: ctypes._CData](ctypes._Pointer[T]):
+        """An base class for opaque pointers.
+
+        Unlike for c_void_p, identity and equality is based on the pointer's address.
+        """
+
+        _type_: type[T]
+else:
+    # ruff: ignore[eq-without-hash]
+    class CTypesStructPointer[T: ctypes._CData](ctypes._Pointer):
+        def __eq__(self, other: object) -> bool:
+            if isinstance(other, ctypes._Pointer):
+                return self.contents == other.contents
+
+            return False

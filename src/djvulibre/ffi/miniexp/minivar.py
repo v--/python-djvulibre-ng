@@ -4,13 +4,13 @@
 import ctypes
 from typing import Annotated
 
-from djvulibre.ffi.ctypes_helpers import CType, CtypesOpaquePointer
+from djvulibre.ffi.ctypes_helpers import CType, CTypesOpaquePointer
 from djvulibre.ffi.libdjvulibre import libdjvulibre
 
 from .miniexp import miniexp_p
 
 
-class minivar_p(CtypesOpaquePointer):
+class minivar_p(CTypesOpaquePointer):
     """An opaque pointer to a minivar.
 
     The C API exposes `minivar_p` as a struct, however it is only used through its pointers,

@@ -3,10 +3,10 @@
 from enum import IntEnum
 from typing import Self
 
-from djvulibre.ffi.ctypes_helpers import CtypesOpaquePointer
+from djvulibre.ffi.ctypes_helpers import CTypesOpaquePointer
 
 
-class miniexp_p(CtypesOpaquePointer):
+class miniexp_p(CTypesOpaquePointer):
     """An opaque pointer to a miniexp.
 
     The C API calls this pointer a `minivar_t`, however this usage is inconsistent with structures and classes
