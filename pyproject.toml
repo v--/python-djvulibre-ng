@@ -2,7 +2,7 @@
 name = "djvulibre-ng"
 description = "Modernized bindings for DjVuLibre"
 version = "0.0.0"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = []
 
 classifiers = [
@@ -42,11 +42,12 @@ docs = [
 dev = [
   "poethepoet (>=0.45)",
   "tox (>=4.68)",
+  "tox-uv-bare (>=1.32)",
 
   { include-group = "lint" },
   { include-group = "typing" },
-  { include-group = "docs" },
   { include-group = "test" },
+  { include-group = "docs" },
 ]
 
 # uv
@@ -83,6 +84,23 @@ path = "src/helpers/hatch_build.py"
 [tool.pytest]
 log_level = "DEBUG"
 addopts = ['--continue-on-collection-errors']
+
+# tox
+[tool.tox]
+env_list = ["static-analysis", "3.12", "3.13", "3.14", "3.15"]
+
+[tool.tox.env_run_base]
+dependency_groups = ["test"]
+commands = [["pytest"]]
+
+[tool.tox.env.static-analysis]
+dependency_groups = ["lint", "typing", "docs-lint"]
+set_env = {"MYPYPATH"="src"}
+commands = [
+  ["ruff", "check"],
+  ["mypy", "--package", "djvulibre"],
+  ["rumdl", "check"],
+]
 
 # ruff
 [tool.ruff]

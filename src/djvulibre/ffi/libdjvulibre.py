@@ -6,7 +6,7 @@ import os.path
 import sys
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
-from typing import Annotated, ParamSpec, TypeVar
+from typing import Annotated
 
 from .ctypes_helpers import CType, wrap_dll_function_extended
 from .exceptions import DjVuLibreCtypesError, DjVuLibreLibraryLoadError
@@ -19,10 +19,6 @@ except ImportError as err:
 
 
 logger = logging.getLogger(__name__)
-
-
-P = ParamSpec('P')
-R = TypeVar('R')
 
 
 @dataclass
@@ -65,7 +61,7 @@ class LibDjVuLibre:
 
         self.estimated_api_version = 24
 
-    def wrap_function(self, fun: Callable[P, R]) -> Callable[P, R]:
+    def wrap_function[**P, R](self, fun: Callable[P, R]) -> Callable[P, R]:
         """Convenience wrapper for [`wrap_dll_function_extended`][].
 
         Args:

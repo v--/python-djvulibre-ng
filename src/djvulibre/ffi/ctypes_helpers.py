@@ -6,11 +6,6 @@ import types
 import typing
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import ParamSpec, TypeVar
-
-
-P = ParamSpec('P')
-R = TypeVar('R')
 
 
 @dataclass
@@ -37,7 +32,7 @@ def _map_type_hint(hint: type) -> type | None:
     return hint
 
 
-def wrap_dll_function_extended(dll: ctypes.CDLL) -> Callable[[Callable[P, R]], Callable[P, R]]:
+def wrap_dll_function_extended[**P, R](dll: ctypes.CDLL) -> Callable[[Callable[P, R]], Callable[P, R]]:
     """Wrap a function from a dynamic library based on a Python function's type hint.
 
     Based on the Python 3.16 method with the same name, but with added support for return type overrides.
