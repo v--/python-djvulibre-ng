@@ -1,17 +1,15 @@
 """Input and output of miniexps."""
+
 import ctypes
 from enum import IntEnum
 from typing import Annotated
 
-from djvulibre.ffi.ctypes_helpers import CType, CTypesOpaquePointer, CTypesStructPointer
-from djvulibre.ffi.libdjvulibre import libdjvulibre
+from djvulibre.ffi import stdio
+from djvulibre.ffi.cdll.libdjvulibre import libdjvulibre
+from djvulibre.ffi.ctypes_helpers import CType, CTypesStructPointer
 
 from .miniexp import miniexp_p
 from .minivar import minivar_p
-
-
-class FILE_p(CTypesOpaquePointer):
-    """An opaque pointer to libc open files."""
 
 
 # ruff: disable[multiple-spaces-after-operator]
@@ -124,7 +122,7 @@ def miniexp_io_init(io: miniexp_io_p) -> None:
 
 
 @libdjvulibre.wrap_function
-def miniexp_io_set_output(io: miniexp_io_p, f: FILE_p) -> None:
+def miniexp_io_set_output(io: miniexp_io_p, f: stdio.FILE_p) -> None:
     """Override the file descriptor used for output.
 
     Args:
@@ -134,7 +132,7 @@ def miniexp_io_set_output(io: miniexp_io_p, f: FILE_p) -> None:
 
 
 @libdjvulibre.wrap_function
-def miniexp_io_set_input(io: miniexp_io_p, f: FILE_p) -> None:
+def miniexp_io_set_input(io: miniexp_io_p, f: stdio.FILE_p) -> None:
     """Override the file descriptor used for input.
 
     Args:

@@ -6,8 +6,8 @@ This is one of the four primary kinds of S-expressions.
 import ctypes
 from typing import Annotated
 
+from djvulibre.ffi.cdll.libdjvulibre import libdjvulibre
 from djvulibre.ffi.ctypes_helpers import CType
-from djvulibre.ffi.libdjvulibre import libdjvulibre
 from djvulibre.ffi.miniexp.miniexp import MiniExpInternalKind
 
 from .miniexp import miniexp_p

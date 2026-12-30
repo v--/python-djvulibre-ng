@@ -8,8 +8,8 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import Annotated
 
-from .ctypes_helpers import CType, wrap_dll_function_extended
-from .exceptions import DjVuLibreCtypesError, DjVuLibreLibraryLoadError
+from djvulibre.ffi.ctypes_helpers import CType, wrap_dll_function_extended
+from djvulibre.ffi.exceptions import DjVuLibreCtypesError, DjVuLibreLibraryLoadError
 
 
 try:
@@ -26,12 +26,12 @@ class LibDjVuLibre:
     """A ctypes wrapper around libdjvulibre with the soversion and API version attached.
 
     Args:
-        cdll: The ctypes wrapper.
+        cdll: The ctypes interface.
         supposed_soversion: The soversion supposedly loaded.
     """
 
     cdll: ctypes.CDLL
-    """The ctypes wrapper."""
+    """The ctypes interface."""
 
     supposed_soversion: int
     """The soversion supposedly loaded.

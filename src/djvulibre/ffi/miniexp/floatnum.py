@@ -6,8 +6,8 @@ These are object S-expressions with a "floatnum" class name.
 import ctypes
 from typing import Annotated
 
+from djvulibre.ffi.cdll.libdjvulibre import libdjvulibre
 from djvulibre.ffi.ctypes_helpers import CType
-from djvulibre.ffi.libdjvulibre import libdjvulibre
 
 from .miniexp import miniexp_p
 

@@ -2,7 +2,6 @@
 
 from .floatnum import miniexp_doublep, miniexp_floatnum, miniexp_floatnump, miniexp_to_double
 from .io import (
-    FILE_p,
     MiniExpIOFlag,
     miniexp_io,
     miniexp_io_init,
@@ -70,7 +69,6 @@ from .symbol import miniexp_symbol, miniexp_symbolp, miniexp_to_name
 
 
 __all__ = [
-    'FILE_p',
     'MiniExpIOFlag',
     'miniexp_caar',
     'miniexp_caddr',

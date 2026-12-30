@@ -3,7 +3,7 @@
 This is one of the four primary kinds of S-expressions.
 """
 
-from djvulibre.ffi.libdjvulibre import libdjvulibre
+from djvulibre.ffi.cdll.libdjvulibre import libdjvulibre
 from djvulibre.ffi.miniexp.miniexp import MiniExpInternalKind
 
 from .miniexp import miniexp_p

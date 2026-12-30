@@ -4,8 +4,8 @@
 import ctypes
 from typing import Annotated
 
+from djvulibre.ffi.cdll.libdjvulibre import libdjvulibre
 from djvulibre.ffi.ctypes_helpers import CType, CTypesOpaquePointer
-from djvulibre.ffi.libdjvulibre import libdjvulibre
 
 from .miniexp import miniexp_p
 
